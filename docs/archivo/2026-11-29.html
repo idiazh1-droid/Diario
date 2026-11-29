@@ -1,0 +1,2620 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Boletín — 29 de noviembre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --papel: #FBF9F5;
+  --papel-tarjeta: #FFFFFF;
+  --tinta: #181818;
+  --tinta-suave: #4A4843;
+  --apagado: #78756F;
+  --linea: #DDD7CA;
+  --linea-fuerte: #181818;
+  --acento: #9E2A2B;
+  --dorado: #C98A12;
+  --sombra: rgba(0,0,0,0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #141517;
+    --papel-tarjeta: #1B1D20;
+    --tinta: #EAE6DF;
+    --tinta-suave: #BBB6AD;
+    --apagado: #8C8880;
+    --linea: #2E3238;
+    --linea-fuerte: #EAE6DF;
+    --acento: #E57373;
+    --dorado: #E5A93C;
+    --sombra: rgba(0,0,0,0.3);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 16px/1.65 "Newsreader", Georgia, "Times New Roman", serif;
+}
+
+.contenedor {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Cabecera estilo periódico clásico */
+.masthead {
+  padding-top: 28px;
+  padding-bottom: 14px;
+  border-bottom: 3px double var(--linea-fuerte);
+}
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 11px/1.2 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--apagado);
+  border-bottom: 1px solid var(--linea);
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+}
+.masthead-title {
+  text-align: center;
+  margin: 10px 0 4px;
+  font: 900 clamp(38px, 8vw, 76px)/0.95 "Playfair Display", Georgia, serif;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.masthead-sub {
+  text-align: center;
+  font: italic 15px/1.3 "Newsreader", Georgia, serif;
+  color: var(--tinta-suave);
+  margin: 0 0 12px;
+}
+
+/* Barra de navegación de secciones */
+nav.secciones-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: color-mix(in srgb, var(--papel) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linea);
+}
+.nav-fila {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+.nav-fila::-webkit-scrollbar { display: none; }
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font: 600 12px "Inter", sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  text-decoration: none;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.nav-link:hover { border-color: var(--tinta); background: var(--papel-tarjeta); }
+.punto { width: 8px; height: 8px; border-radius: 50%; }
+
+/* Secciones y Grilla Editorial */
+section.seccion-bloque {
+  padding-top: 36px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--linea);
+}
+.seccion-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--linea-fuerte);
+  padding-bottom: 6px;
+  margin-bottom: 22px;
+}
+.seccion-titulo {
+  font: 700 28px/1.1 "Playfair Display", Georgia, serif;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.seccion-cuenta {
+  font: 500 13px "Inter", sans-serif;
+  color: var(--apagado);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+/* Tarjetas de noticias */
+.nota-card {
+  position: relative;
+  background: var(--papel-tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  grid-column: span 6;
+}
+@media (max-width: 768px) {
+  .nota-card { grid-column: span 12 !important; }
+}
+@media (min-width: 992px) {
+  .nota-card:not(.nota-portada) { grid-column: span 4; }
+}
+
+/* Portada / Lead Story */
+.nota-portada {
+  grid-column: span 12 !important;
+  background: var(--papel-tarjeta);
+  border-top: 4px solid var(--linea-fuerte);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .nota-portada.con-foto {
+    grid-template-columns: 1.15fr 1fr;
+    align-items: start;
+  }
+}
+.nota-portada .nota-titulo {
+  font: 700 clamp(24px, 4vw, 34px)/1.15 "Playfair Display", Georgia, serif;
+  margin-bottom: 12px;
+}
+.nota-portada .nota-resumen::first-letter {
+  font: bold 3.2em/0.8 "Playfair Display", Georgia, serif;
+  float: left;
+  margin: 4px 8px 0 0;
+  color: var(--tinta);
+}
+
+/* Fotos periodísticas */
+.foto-contenedor {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--linea);
+  margin-bottom: 14px;
+}
+.foto-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.nota-card:hover .foto-img { transform: scale(1.02); }
+
+/* Tipografía de notas */
+.nota-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 11px/1 "Inter", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--apagado);
+  margin-bottom: 10px;
+  padding-right: 28px;
+}
+.nota-fuente { color: var(--acento); font-weight: 700; }
+.nota-titulo {
+  font: 600 20px/1.25 "Playfair Display", Georgia, serif;
+  margin: 0 0 10px;
+}
+.nota-titulo a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+.nota-titulo a:hover { text-decoration: underline; }
+.nota-resumen {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tinta-suave);
+  margin: 0 0 14px;
+}
+
+/* Menú de 3 puntos interactivo */
+.menu-pos {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+}
+.btn-tres-puntos {
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--apagado);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.btn-tres-puntos:hover { background: var(--linea); color: var(--tinta); }
+.menu-desplegable {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 30px;
+  background: var(--papel-tarjeta);
+  border: 1px solid var(--linea);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px var(--sombra);
+  padding: 12px;
+  min-width: 210px;
+  z-index: 20;
+}
+.menu-desplegable.activo { display: block; }
+.menu-label {
+  font: 600 11px "Inter", sans-serif;
+  text-transform: uppercase;
+  color: var(--apagado);
+  margin-bottom: 6px;
+}
+.estrellas {
+  display: flex;
+  gap: 4px;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--linea);
+  user-select: none;
+  margin-bottom: 10px;
+}
+.estrellas span:hover,
+.estrellas span.activo { color: var(--dorado); }
+.btn-eliminar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: none;
+  border: 1px solid var(--linea);
+  border-radius: 4px;
+  font: 500 12px "Inter", sans-serif;
+  color: #C8374A;
+  cursor: pointer;
+}
+.btn-eliminar:hover { background: rgba(200,55,74,0.08); }
+
+/* Desplegable de profundidad */
+.btn-profundizar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font: 600 12px "Inter", sans-serif;
+  color: var(--tinta);
+  cursor: pointer;
+  margin-top: auto;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.btn-profundizar:hover { color: var(--acento); }
+.flecha-rotar { transition: transform 0.25s ease; display: inline-block; }
+.flecha-rotar.abierto { transform: rotate(180deg); }
+
+.caja-profundidad {
+  display: none;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--linea);
+  font-size: 14px;
+  color: var(--tinta);
+}
+.caja-profundidad.visible { display: block; animation: fadeIn 0.3s ease; }
+.puntos-lista {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+.puntos-lista li { margin-bottom: 6px; }
+.btn-leer-origen {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: 600 12px "Inter", sans-serif;
+  color: var(--acento);
+  text-decoration: none;
+}
+.btn-leer-origen:hover { text-decoration: underline; }
+
+/* Animaciones */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-out {
+  opacity: 0 !important;
+  transform: scale(0.95);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Pie de página y panel de preferencias */
+footer.pie-editorial {
+  padding: 48px 0 80px;
+  border-top: 3px double var(--linea-fuerte);
+  margin-top: 48px;
+  text-align: center;
+}
+.pie-fin { font: 700 28px/1.2 "Playfair Display", Georgia, serif; margin: 0 0 8px; }
+.pie-sub { color: var(--apagado); font-size: 14px; margin: 0 0 24px; }
+.btn-preferencias {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--papel-tarjeta);
+  border: 1px solid var(--linea-fuerte);
+  border-radius: 999px;
+  font: 600 13px "Inter", sans-serif;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.btn-preferencias:hover { background: var(--tinta); color: var(--papel); }
+
+/* Toast flotante */
+#toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font: 500 13px "Inter", sans-serif;
+  box-shadow: 0 4px 16px var(--sombra);
+  display: none;
+  z-index: 999;
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="contenedor">
+    <div class="masthead-top">
+      <span>Santiago de Chile</span>
+      <span>Domingo, 29 de noviembre de 2026</span>
+      <span>Edición Matinal</span>
+    </div>
+    <h1 class="masthead-title">El Boletín</h1>
+    <p class="masthead-sub">Curaduría matinal independiente &bull; 43 notas seleccionadas en 6 secciones</p>
+  </div>
+</header>
+
+<nav class="secciones-nav">
+  <div class="contenedor">
+    <div class="nav-fila"><a href="#chile" class="nav-link"><span class="punto" style="background:#C8374A"></span>Chile</a><a href="#congreso" class="nav-link"><span class="punto" style="background:#8B1E3F"></span>Congreso Nacional</a><a href="#ambiente" class="nav-link"><span class="punto" style="background:#2E9B5F"></span>Medioambiente</a><a href="#mundo" class="nav-link"><span class="punto" style="background:#2A6FDB"></span>Geopolítica</a><a href="#cine" class="nav-link"><span class="punto" style="background:#C98A12"></span>Cine</a><a href="#tecnologia" class="nav-link"><span class="punto" style="background:#7A4FD6"></span>Tecnología</a></div>
+  </div>
+</nav>
+
+<main class="contenedor">
+<section id="chile" class="seccion-bloque"><div class="seccion-header"><h2 class="seccion-titulo"><span class="punto" style="background:#C8374A"></span>Chile</h2><span class="seccion-cuenta">11 notas</span></div><div class="editorial-grid">
+            <article class="nota-card nota-portada" id="card-0327375838">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="0327375838">
+                    <span onclick="calificar('0327375838', 1)">★</span>
+                    <span onclick="calificar('0327375838', 2)">★</span>
+                    <span onclick="calificar('0327375838', 3)">★</span>
+                    <span onclick="calificar('0327375838', 4)">★</span>
+                    <span onclick="calificar('0327375838', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('0327375838')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">El Mercurio</span>
+                  <span>hoy 04:51</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9yRXJmZmxJMVcyZzFuVGlQSVVBU1FHSmE4cXdJX3R5U3FFUy1GUWJHODdBeG1LWUtOaktINDVHUHRXRTdVZ2FqOVdFbW8?oc=5" target="_blank" rel="noopener">Deportes</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('0327375838')">
+                  <span>Profundizar nota</span> <span id="flecha-0327375838" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-0327375838" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9yRXJmZmxJMVcyZzFuVGlQSVVBU1FHSmE4cXdJX3R5U3FFUy1GUWJHODdBeG1LWUtOaktINDVHUHRXRTdVZ2FqOVdFbW8?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en El Mercurio ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-eee45a212a">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="eee45a212a">
+                    <span onclick="calificar('eee45a212a', 1)">★</span>
+                    <span onclick="calificar('eee45a212a', 2)">★</span>
+                    <span onclick="calificar('eee45a212a', 3)">★</span>
+                    <span onclick="calificar('eee45a212a', 4)">★</span>
+                    <span onclick="calificar('eee45a212a', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('eee45a212a')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Las Últimas Noticias</span>
+                  <span>ayer 05:53</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOMnJ3QzhPTG56ZUNCWmxOeHBNeXVqdzBROXgwczduaWpub09YZk9JUlZ2NHd4UXNYZnBRWWpieUdXckcteU5jdmdheV9LTzI3QU1qQVhDUFdlN2xIUFZCcDVpVDZFTnhiRFA5bkxQREk5SU5CT1FOT0FOVkdlTjNuUDdmQ2s2THBsMWFlQVNWaXN2SW9t?oc=5" target="_blank" rel="noopener">- LUN</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('eee45a212a')">
+                  <span>Profundizar nota</span> <span id="flecha-eee45a212a" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-eee45a212a" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxOMnJ3QzhPTG56ZUNCWmxOeHBNeXVqdzBROXgwczduaWpub09YZk9JUlZ2NHd4UXNYZnBRWWpieUdXckcteU5jdmdheV9LTzI3QU1qQVhDUFdlN2xIUFZCcDVpVDZFTnhiRFA5bkxQREk5SU5CT1FOT0FOVkdlTjNuUDdmQ2s2THBsMWFlQVNWaXN2SW9t?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Las Últimas Noticias ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-0e98342bf7">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="0e98342bf7">
+                    <span onclick="calificar('0e98342bf7', 1)">★</span>
+                    <span onclick="calificar('0e98342bf7', 2)">★</span>
+                    <span onclick="calificar('0e98342bf7', 3)">★</span>
+                    <span onclick="calificar('0e98342bf7', 4)">★</span>
+                    <span onclick="calificar('0e98342bf7', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('0e98342bf7')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CIPER Chile</span>
+                  <span>ayer 15:27</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-sala-vergara-240-ciper-udp/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mesas-de-conversacion-sala-vergara-240-ciper-udp" target="_blank" rel="noopener">Mesas de conversación Sala Vergara 240 +CIPER UDP</a>
+                </h3>
+
+                <p class="nota-resumen">﻿ La entrada Mesas de conversación Sala Vergara 240 +CIPER UDP se publicó primero en CIPER Chile .</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('0e98342bf7')">
+                  <span>Profundizar nota</span> <span id="flecha-0e98342bf7" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-0e98342bf7" class="caja-profundidad">
+                  
+                  <a href="https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-sala-vergara-240-ciper-udp/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mesas-de-conversacion-sala-vergara-240-ciper-udp" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CIPER Chile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-79ed465035">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="79ed465035">
+                    <span onclick="calificar('79ed465035', 1)">★</span>
+                    <span onclick="calificar('79ed465035', 2)">★</span>
+                    <span onclick="calificar('79ed465035', 3)">★</span>
+                    <span onclick="calificar('79ed465035', 4)">★</span>
+                    <span onclick="calificar('79ed465035', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('79ed465035')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">La Tercera</span>
+                  <span>hoy 06:00</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcFFUbU80Mm9TUXMyV3MzWm5HVU8wM3BzREFfZ0h3RUdXMEw4M05KN2FXNzVsWVBUemRYc1FqWk5ISzNhZnBGb2ZacWw4LUZLUzNGWGtCWllRcEpFdTh3cEp4cHlDdkRSZ3RVTkM2TUota00zYVMtbzN6aTZYQ1F0Z1hnUXJwbTZib2Fxdmg5Qk1Oc3hjV2ozeEN6NnhWZUlydTN5MkVaVXVXUkE?oc=5" target="_blank" rel="noopener">El PS en un pantano: la crisis interna que expuso el caso Firmas</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('79ed465035')">
+                  <span>Profundizar nota</span> <span id="flecha-79ed465035" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-79ed465035" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNcFFUbU80Mm9TUXMyV3MzWm5HVU8wM3BzREFfZ0h3RUdXMEw4M05KN2FXNzVsWVBUemRYc1FqWk5ISzNhZnBGb2ZacWw4LUZLUzNGWGtCWllRcEpFdTh3cEp4cHlDdkRSZ3RVTkM2TUota00zYVMtbzN6aTZYQ1F0Z1hnUXJwbTZib2Fxdmg5Qk1Oc3hjV2ozeEN6NnhWZUlydTN5MkVaVXVXUkE?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en La Tercera ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-a68f271443">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="a68f271443">
+                    <span onclick="calificar('a68f271443', 1)">★</span>
+                    <span onclick="calificar('a68f271443', 2)">★</span>
+                    <span onclick="calificar('a68f271443', 3)">★</span>
+                    <span onclick="calificar('a68f271443', 4)">★</span>
+                    <span onclick="calificar('a68f271443', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('a68f271443')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">BioBioChile</span>
+                  <span>ayer 23:41</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiswJBVV95cUxNM2xoVl82U0ZDdDdudmFNOU9DTkdoeXpNN1pDSS0xS2NBN0ZFMGpodUdNVTE0US12NV9zZVpUeGY4LUNkcE5XcWdDT01QZTNXWWlvV0F1ZlB6RGJPeEhQNC1NOEpoOVJhUzA3dWRKZTFCejNhbUg1REVQZDZaU0dnaTdBQTNyZG1zcDhyME00akY2Ml9MdGxKOGIxN2M1NFI2TmtTTk9WTFhtdUlwUkNUQ1FJQmp3U1pJcFMyamdFbzA0SDFudUlucUpUSXNxYkNoMDhoNjhpczRvaTNIWGRLMWtvbzlNZ2VYem5rV0RaNHVXdkV2ZjU4NnBZZUdvb2loaGtpSjR3QktuT0Z6NzFONHFWZ20zWGxuY2pSSDlRT20zVVBLNFdmRzhRNUpHazQtcVNn?oc=5" target="_blank" rel="noopener">Fernando Muslera dice adiós al fútbol: portero uruguayo anunció su retiro tras final de Libertadores</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('a68f271443')">
+                  <span>Profundizar nota</span> <span id="flecha-a68f271443" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-a68f271443" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiswJBVV95cUxNM2xoVl82U0ZDdDdudmFNOU9DTkdoeXpNN1pDSS0xS2NBN0ZFMGpodUdNVTE0US12NV9zZVpUeGY4LUNkcE5XcWdDT01QZTNXWWlvV0F1ZlB6RGJPeEhQNC1NOEpoOVJhUzA3dWRKZTFCejNhbUg1REVQZDZaU0dnaTdBQTNyZG1zcDhyME00akY2Ml9MdGxKOGIxN2M1NFI2TmtTTk9WTFhtdUlwUkNUQ1FJQmp3U1pJcFMyamdFbzA0SDFudUlucUpUSXNxYkNoMDhoNjhpczRvaTNIWGRLMWtvbzlNZ2VYem5rV0RaNHVXdkV2ZjU4NnBZZUdvb2loaGtpSjR3QktuT0Z6NzFONHFWZ20zWGxuY2pSSDlRT20zVVBLNFdmRzhRNUpHazQtcVNn?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en BioBioChile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-9c85214ed2">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="9c85214ed2">
+                    <span onclick="calificar('9c85214ed2', 1)">★</span>
+                    <span onclick="calificar('9c85214ed2', 2)">★</span>
+                    <span onclick="calificar('9c85214ed2', 3)">★</span>
+                    <span onclick="calificar('9c85214ed2', 4)">★</span>
+                    <span onclick="calificar('9c85214ed2', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('9c85214ed2')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CNN Chile</span>
+                  <span>ayer 19:49</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxPdUtjXzVPb1VtbGlENlg0OW5pSUY3dlp4YlN3YVVrbHNMdktyMC1YQWd6T0hPZm4xMWtzbldWeUM0NVpILUVQSU1md09Ca2ZmN0sxMUhFOXRJRy1IZjVERGRPM29pM1Jta3dIMEN3WGRrLVV3cGpTNDJlR2hUWGRQQUxIb2I4VXBFT1hoRGdqQTRUR2NaYkVYeGtGWTA0RDh3ejBkTG5VdUJFTkkwRktZWVZwWW0zWE55LUFRYWxydmVHOXQyaElVVW1DRHdIc3B1RWpGSkI4d2NRcDMwd0hlLU1xNGZ0WGFwdXc?oc=5" target="_blank" rel="noopener">Fidel Espinoza no descarta dejar el PS tras suspensión de su militancia: “No me siento cómodo con la forma en que me trataron”</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('9c85214ed2')">
+                  <span>Profundizar nota</span> <span id="flecha-9c85214ed2" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-9c85214ed2" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMi6gFBVV95cUxPdUtjXzVPb1VtbGlENlg0OW5pSUY3dlp4YlN3YVVrbHNMdktyMC1YQWd6T0hPZm4xMWtzbldWeUM0NVpILUVQSU1md09Ca2ZmN0sxMUhFOXRJRy1IZjVERGRPM29pM1Jta3dIMEN3WGRrLVV3cGpTNDJlR2hUWGRQQUxIb2I4VXBFT1hoRGdqQTRUR2NaYkVYeGtGWTA0RDh3ejBkTG5VdUJFTkkwRktZWVZwWW0zWE55LUFRYWxydmVHOXQyaElVVW1DRHdIc3B1RWpGSkI4d2NRcDMwd0hlLU1xNGZ0WGFwdXc?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CNN Chile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-9e41fc9f87">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="9e41fc9f87">
+                    <span onclick="calificar('9e41fc9f87', 1)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 2)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 3)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 4)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('9e41fc9f87')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">El Mercurio</span>
+                  <span>hoy 00:50</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObHAxTVRYQm45eTN1ejR4akhZczU0X1lSX0sxb1ZuOGVwck1hbTZFTTAxSG9zR052ZDhNWERzRUI5OG9BeDVwSGllT09mazluemMtTExZVjhvRTlxaDB3SFllOWxyVmFvdWkybDZ6andtbTBlZDI0X3JwV1czN1hKQ3VaWVBjYUFzMzlHVk43d0ZoNkg4Y19PRVVkdk42Q085Ny1fSl9R?oc=5" target="_blank" rel="noopener">Cartas y Opinión Pág.2 - El Mercurio</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('9e41fc9f87')">
+                  <span>Profundizar nota</span> <span id="flecha-9e41fc9f87" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-9e41fc9f87" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObHAxTVRYQm45eTN1ejR4akhZczU0X1lSX0sxb1ZuOGVwck1hbTZFTTAxSG9zR052ZDhNWERzRUI5OG9BeDVwSGllT09mazluemMtTExZVjhvRTlxaDB3SFllOWxyVmFvdWkybDZ6andtbTBlZDI0X3JwV1czN1hKQ3VaWVBjYUFzMzlHVk43d0ZoNkg4Y19PRVVkdk42Q085Ny1fSl9R?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en El Mercurio ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-6ec8e81fe5">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="6ec8e81fe5">
+                    <span onclick="calificar('6ec8e81fe5', 1)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 2)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 3)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 4)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('6ec8e81fe5')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CIPER Chile</span>
+                  <span>ayer 13:20</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.ciperchile.cl/2026/11/28/y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol" target="_blank" rel="noopener">«Y usted, calladita»: el poder y los límites de lo aceptable en el debate electoral español</a>
+                </h3>
+
+                <p class="nota-resumen">La entrada «Y usted, calladita»: el poder y los límites de lo aceptable en el debate electoral español se publicó primero en CIPER Chile .</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('6ec8e81fe5')">
+                  <span>Profundizar nota</span> <span id="flecha-6ec8e81fe5" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-6ec8e81fe5" class="caja-profundidad">
+                  
+                  <a href="https://www.ciperchile.cl/2026/11/28/y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CIPER Chile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-c12e3dd8b2">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="c12e3dd8b2">
+                    <span onclick="calificar('c12e3dd8b2', 1)">★</span>
+                    <span onclick="calificar('c12e3dd8b2', 2)">★</span>
+                    <span onclick="calificar('c12e3dd8b2', 3)">★</span>
+                    <span onclick="calificar('c12e3dd8b2', 4)">★</span>
+                    <span onclick="calificar('c12e3dd8b2', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('c12e3dd8b2')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">La Tercera</span>
+                  <span>hoy 06:00</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5DTWZOVXQtamtwUU5Sb3VTZTBjOHVnRWZOWm8xUUlPQnJ5bFVKc2xtN19RelVmVkN1aEtHOEF5LTl6Z1FOSWxIUDRkTVRHV0FyWU5mSUcwckR1emdDX3RudjBKUEhCeE12eDlNY2k3WmhqUnkyUGlyQU9aQdIBnAFBVV95cUxQLXBmRUxxbkhqU0lSU3R1bEJEYzRFV2FEQll2ejhVMmx4UEdzSUFoOGdhOVFHWVF5UUhSZl9LNkpQSzJPUldBOTZXdzFuQjFxT3YzdGFzMENlcXMwb05PWWMzYUVJa3FtNHprRTRwc1ZiWUR2RG81c0lJSmtoYmZRbWljbUZNakR1SktIX3d3S0kzWktVa3pzT1JESjI?oc=5" target="_blank" rel="noopener">La misión de salvar a Rabat</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('c12e3dd8b2')">
+                  <span>Profundizar nota</span> <span id="flecha-c12e3dd8b2" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-c12e3dd8b2" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMie0FVX3lxTE5DTWZOVXQtamtwUU5Sb3VTZTBjOHVnRWZOWm8xUUlPQnJ5bFVKc2xtN19RelVmVkN1aEtHOEF5LTl6Z1FOSWxIUDRkTVRHV0FyWU5mSUcwckR1emdDX3RudjBKUEhCeE12eDlNY2k3WmhqUnkyUGlyQU9aQdIBnAFBVV95cUxQLXBmRUxxbkhqU0lSU3R1bEJEYzRFV2FEQll2ejhVMmx4UEdzSUFoOGdhOVFHWVF5UUhSZl9LNkpQSzJPUldBOTZXdzFuQjFxT3YzdGFzMENlcXMwb05PWWMzYUVJa3FtNHprRTRwc1ZiWUR2RG81c0lJSmtoYmZRbWljbUZNakR1SktIX3d3S0kzWktVa3pzT1JESjI?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en La Tercera ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-5cc6c81bd3">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="5cc6c81bd3">
+                    <span onclick="calificar('5cc6c81bd3', 1)">★</span>
+                    <span onclick="calificar('5cc6c81bd3', 2)">★</span>
+                    <span onclick="calificar('5cc6c81bd3', 3)">★</span>
+                    <span onclick="calificar('5cc6c81bd3', 4)">★</span>
+                    <span onclick="calificar('5cc6c81bd3', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('5cc6c81bd3')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">BioBioChile</span>
+                  <span>ayer 23:09</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiiwJBVV95cUxPbFlrN01BQTZ4a015Vm93S3p0T2I0SmJ3OEZzUXkwVFdiaXA3NW5JZGpWWFBTbWo5VnZya0FjSE5EUmtLWDRmX3pyOUNFaGxmN3JveUNMYVo0R1M5OEwyQlJUX1lBLXhjaUVUWDhzRHh1clp6SnVWaHdVWEhWWGNTWWp0QWk0WXVSZ18wc2ZDRGF4SUo2TDhQYlhmVU52SW5YVXYtLUZSZVBfd3dKOV9GYld6YWtmNFZrVkczUGpOZUg5OXFwM0xyNmwtblZUMzdFQ1FVdnQ2eDRwdkY5b2x6VkdWa29wOUFGd0Q2SlA3N215Y0V5RDViMWpKVzRDTWR6Z2ZjNmVPdUN3VW8?oc=5" target="_blank" rel="noopener">“No es la última palabra”: Argentina mantiene su reclamo contra la exploración petrolera en Malvinas</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('5cc6c81bd3')">
+                  <span>Profundizar nota</span> <span id="flecha-5cc6c81bd3" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-5cc6c81bd3" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiiwJBVV95cUxPbFlrN01BQTZ4a015Vm93S3p0T2I0SmJ3OEZzUXkwVFdiaXA3NW5JZGpWWFBTbWo5VnZya0FjSE5EUmtLWDRmX3pyOUNFaGxmN3JveUNMYVo0R1M5OEwyQlJUX1lBLXhjaUVUWDhzRHh1clp6SnVWaHdVWEhWWGNTWWp0QWk0WXVSZ18wc2ZDRGF4SUo2TDhQYlhmVU52SW5YVXYtLUZSZVBfd3dKOV9GYld6YWtmNFZrVkczUGpOZUg5OXFwM0xyNmwtblZUMzdFQ1FVdnQ2eDRwdkY5b2x6VkdWa29wOUFGd0Q2SlA3N215Y0V5RDViMWpKVzRDTWR6Z2ZjNmVPdUN3VW8?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en BioBioChile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-40e3735afa">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="40e3735afa">
+                    <span onclick="calificar('40e3735afa', 1)">★</span>
+                    <span onclick="calificar('40e3735afa', 2)">★</span>
+                    <span onclick="calificar('40e3735afa', 3)">★</span>
+                    <span onclick="calificar('40e3735afa', 4)">★</span>
+                    <span onclick="calificar('40e3735afa', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('40e3735afa')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CNN Chile</span>
+                  <span>ayer 19:09</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNT0R5NVJxNDEtenVOcGNwaDQwSm5OU0dJbjRpLUI3Q1pXeGF4dTc4S2xoRjZkaFpxWlRxY3NzRm5mbndqN3J4NDRHMUFUdWN6RFphODN3SFlMR1dvaVZVR2p3SHBONjNlOFU5ZDEzWUFVZDVsVzdvUDNyemZ3TmlIWmI1SlF3WTc5Qk9WUTdVWWFmbFU5QXlxQ1hiTEhTbm04YUFiN3FhUmt3SWxfYWdJTHVFaHhjNUFIaEluNQ?oc=5" target="_blank" rel="noopener">Copiloto que murió en accidente de helicóptero en Perú había trasladado al papa León XIV</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('40e3735afa')">
+                  <span>Profundizar nota</span> <span id="flecha-40e3735afa" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-40e3735afa" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMivAFBVV95cUxNT0R5NVJxNDEtenVOcGNwaDQwSm5OU0dJbjRpLUI3Q1pXeGF4dTc4S2xoRjZkaFpxWlRxY3NzRm5mbndqN3J4NDRHMUFUdWN6RFphODN3SFlMR1dvaVZVR2p3SHBONjNlOFU5ZDEzWUFVZDVsVzdvUDNyemZ3TmlIWmI1SlF3WTc5Qk9WUTdVWWFmbFU5QXlxQ1hiTEhTbm04YUFiN3FhUmt3SWxfYWdJTHVFaHhjNUFIaEluNQ?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CNN Chile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            </div></section>
+<section id="congreso" class="seccion-bloque"><div class="seccion-header"><h2 class="seccion-titulo"><span class="punto" style="background:#8B1E3F"></span>Congreso Nacional</h2><span class="seccion-cuenta">6 notas</span></div><div class="editorial-grid">
+            <article class="nota-card nota-portada" id="card-76d38e35ad">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="76d38e35ad">
+                    <span onclick="calificar('76d38e35ad', 1)">★</span>
+                    <span onclick="calificar('76d38e35ad', 2)">★</span>
+                    <span onclick="calificar('76d38e35ad', 3)">★</span>
+                    <span onclick="calificar('76d38e35ad', 4)">★</span>
+                    <span onclick="calificar('76d38e35ad', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('76d38e35ad')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Cámara de Diputadas y Diputados</span>
+                  <span>ayer 03:04</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPM2pUenF6aUdzQUdMdVJHWmR4Q085MnhmeTI3YzFYUUF6dnJYRU5ocG1SV3Z6dlBkcjE1M0QtX2E3ejdETmlzQjVnTzd3alV4RHhkaVRwZENfR014RVpVZzNsNk1uZkZPcHNYXzlpSkx3TERkelMwTE15bDhZS2k4NjI0R1o4Y2I3?oc=5" target="_blank" rel="noopener">Comisión de Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('76d38e35ad')">
+                  <span>Profundizar nota</span> <span id="flecha-76d38e35ad" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-76d38e35ad" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxPM2pUenF6aUdzQUdMdVJHWmR4Q085MnhmeTI3YzFYUUF6dnJYRU5ocG1SV3Z6dlBkcjE1M0QtX2E3ejdETmlzQjVnTzd3alV4RHhkaVRwZENfR014RVpVZzNsNk1uZkZPcHNYXzlpSkx3TERkelMwTE15bDhZS2k4NjI0R1o4Y2I3?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Cámara de Diputadas y Diputados ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-3039a606ee">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="3039a606ee">
+                    <span onclick="calificar('3039a606ee', 1)">★</span>
+                    <span onclick="calificar('3039a606ee', 2)">★</span>
+                    <span onclick="calificar('3039a606ee', 3)">★</span>
+                    <span onclick="calificar('3039a606ee', 4)">★</span>
+                    <span onclick="calificar('3039a606ee', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('3039a606ee')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">veredictum.cl</span>
+                  <span>hoy 01:17</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNS1lWNEFxX1FXM2xLMlNCb0FwOGU0V3NLUmpPUzZ3Ykh6S0Rqc3NuWmcyclZSM2xqSTA1eHludVlVWHgzRnZicnV0cGFsQjBucmVzQUJ3Rmpva1p6dEJKM1c1TDgzYXF0aW9XdnFCaUwza2pVT0lhLUl4d3ZSeUdPNVJYY2lmQ0pLYlE?oc=5" target="_blank" rel="noopener">Arabia Saudí permite copiar obras para entrenar IA sin pago</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('3039a606ee')">
+                  <span>Profundizar nota</span> <span id="flecha-3039a606ee" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-3039a606ee" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNS1lWNEFxX1FXM2xLMlNCb0FwOGU0V3NLUmpPUzZ3Ykh6S0Rqc3NuWmcyclZSM2xqSTA1eHludVlVWHgzRnZicnV0cGFsQjBucmVzQUJ3Rmpva1p6dEJKM1c1TDgzYXF0aW9XdnFCaUwza2pVT0lhLUl4d3ZSeUdPNVJYY2lmQ0pLYlE?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en veredictum.cl ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-0e98342bf7">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="0e98342bf7">
+                    <span onclick="calificar('0e98342bf7', 1)">★</span>
+                    <span onclick="calificar('0e98342bf7', 2)">★</span>
+                    <span onclick="calificar('0e98342bf7', 3)">★</span>
+                    <span onclick="calificar('0e98342bf7', 4)">★</span>
+                    <span onclick="calificar('0e98342bf7', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('0e98342bf7')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CIPER Chile</span>
+                  <span>ayer 15:27</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-sala-vergara-240-ciper-udp/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mesas-de-conversacion-sala-vergara-240-ciper-udp" target="_blank" rel="noopener">Mesas de conversación Sala Vergara 240 +CIPER UDP</a>
+                </h3>
+
+                <p class="nota-resumen">﻿ La entrada Mesas de conversación Sala Vergara 240 +CIPER UDP se publicó primero en CIPER Chile .</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('0e98342bf7')">
+                  <span>Profundizar nota</span> <span id="flecha-0e98342bf7" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-0e98342bf7" class="caja-profundidad">
+                  
+                  <a href="https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-sala-vergara-240-ciper-udp/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mesas-de-conversacion-sala-vergara-240-ciper-udp" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CIPER Chile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-0327375838">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="0327375838">
+                    <span onclick="calificar('0327375838', 1)">★</span>
+                    <span onclick="calificar('0327375838', 2)">★</span>
+                    <span onclick="calificar('0327375838', 3)">★</span>
+                    <span onclick="calificar('0327375838', 4)">★</span>
+                    <span onclick="calificar('0327375838', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('0327375838')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">El Mercurio</span>
+                  <span>hoy 04:51</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9yRXJmZmxJMVcyZzFuVGlQSVVBU1FHSmE4cXdJX3R5U3FFUy1GUWJHODdBeG1LWUtOaktINDVHUHRXRTdVZ2FqOVdFbW8?oc=5" target="_blank" rel="noopener">Deportes</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('0327375838')">
+                  <span>Profundizar nota</span> <span id="flecha-0327375838" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-0327375838" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9yRXJmZmxJMVcyZzFuVGlQSVVBU1FHSmE4cXdJX3R5U3FFUy1GUWJHODdBeG1LWUtOaktINDVHUHRXRTdVZ2FqOVdFbW8?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en El Mercurio ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-d24fb0a7e3">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="d24fb0a7e3">
+                    <span onclick="calificar('d24fb0a7e3', 1)">★</span>
+                    <span onclick="calificar('d24fb0a7e3', 2)">★</span>
+                    <span onclick="calificar('d24fb0a7e3', 3)">★</span>
+                    <span onclick="calificar('d24fb0a7e3', 4)">★</span>
+                    <span onclick="calificar('d24fb0a7e3', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('d24fb0a7e3')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Agencia NOVA</span>
+                  <span>ayer 12:53</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE41VTVXVEo5NlhpQVB6MllERnpQTk0xQ1I2RGotc3ZidW1Ra09XYnN1cGtJUzhlMjBFY2pwaXI0WGNXUU9RWWJDQTBjaGctNXFhQzhQUGFHTE5VT1lKQ1BQVjl3dmYwY29ha1hTNk8tY2tPeGR0TDVWSFdmYTdDMTg?oc=5" target="_blank" rel="noopener">Nucleoeléctrica SA: Diputados de la provincia de Buenos Aires convirtió en el ley el proyecto de Berni</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('d24fb0a7e3')">
+                  <span>Profundizar nota</span> <span id="flecha-d24fb0a7e3" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-d24fb0a7e3" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMif0FVX3lxTE41VTVXVEo5NlhpQVB6MllERnpQTk0xQ1I2RGotc3ZidW1Ra09XYnN1cGtJUzhlMjBFY2pwaXI0WGNXUU9RWWJDQTBjaGctNXFhQzhQUGFHTE5VT1lKQ1BQVjl3dmYwY29ha1hTNk8tY2tPeGR0TDVWSFdmYTdDMTg?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Agencia NOVA ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-c0532d6e0a">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="c0532d6e0a">
+                    <span onclick="calificar('c0532d6e0a', 1)">★</span>
+                    <span onclick="calificar('c0532d6e0a', 2)">★</span>
+                    <span onclick="calificar('c0532d6e0a', 3)">★</span>
+                    <span onclick="calificar('c0532d6e0a', 4)">★</span>
+                    <span onclick="calificar('c0532d6e0a', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('c0532d6e0a')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Cámara de Diputadas y Diputados</span>
+                  <span>ayer 00:58</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPVENabW1mOXFmdHZLOFNES2dORUxuQ3F1a0FqVEM4UDQyZ0dxMUFMUkN5MUlFTXBmbUtFUFBfdXNfbVc2dDFZV0ZlMWJPSVpzRS12Ukt1cElCZFdYMW9vZDFkb05OUGVmcmVlUi1mcXFab3FRWGRLQ2hidFJCdzEwRjB1MEVZSWxkRUdEdVRjelZRNkRVeVBkVDdCbWI?oc=5" target="_blank" rel="noopener">Honorable Cámara de Diputadas y Diputados</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('c0532d6e0a')">
+                  <span>Profundizar nota</span> <span id="flecha-c0532d6e0a" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-c0532d6e0a" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPVENabW1mOXFmdHZLOFNES2dORUxuQ3F1a0FqVEM4UDQyZ0dxMUFMUkN5MUlFTXBmbUtFUFBfdXNfbVc2dDFZV0ZlMWJPSVpzRS12Ukt1cElCZFdYMW9vZDFkb05OUGVmcmVlUi1mcXFab3FRWGRLQ2hidFJCdzEwRjB1MEVZSWxkRUdEdVRjelZRNkRVeVBkVDdCbWI?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Cámara de Diputadas y Diputados ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            </div></section>
+<section id="ambiente" class="seccion-bloque"><div class="seccion-header"><h2 class="seccion-titulo"><span class="punto" style="background:#2E9B5F"></span>Medioambiente</h2><span class="seccion-cuenta">8 notas</span></div><div class="editorial-grid">
+            <article class="nota-card nota-portada" id="card-0e98342bf7">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="0e98342bf7">
+                    <span onclick="calificar('0e98342bf7', 1)">★</span>
+                    <span onclick="calificar('0e98342bf7', 2)">★</span>
+                    <span onclick="calificar('0e98342bf7', 3)">★</span>
+                    <span onclick="calificar('0e98342bf7', 4)">★</span>
+                    <span onclick="calificar('0e98342bf7', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('0e98342bf7')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CIPER Chile</span>
+                  <span>ayer 15:27</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-sala-vergara-240-ciper-udp/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mesas-de-conversacion-sala-vergara-240-ciper-udp" target="_blank" rel="noopener">Mesas de conversación Sala Vergara 240 +CIPER UDP</a>
+                </h3>
+
+                <p class="nota-resumen">﻿ La entrada Mesas de conversación Sala Vergara 240 +CIPER UDP se publicó primero en CIPER Chile .</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('0e98342bf7')">
+                  <span>Profundizar nota</span> <span id="flecha-0e98342bf7" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-0e98342bf7" class="caja-profundidad">
+                  
+                  <a href="https://www.ciperchile.cl/2026/11/28/mesas-de-conversacion-sala-vergara-240-ciper-udp/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=mesas-de-conversacion-sala-vergara-240-ciper-udp" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CIPER Chile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-943d2c29c6">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="943d2c29c6">
+                    <span onclick="calificar('943d2c29c6', 1)">★</span>
+                    <span onclick="calificar('943d2c29c6', 2)">★</span>
+                    <span onclick="calificar('943d2c29c6', 3)">★</span>
+                    <span onclick="calificar('943d2c29c6', 4)">★</span>
+                    <span onclick="calificar('943d2c29c6', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('943d2c29c6')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Mongabay Latam</span>
+                  <span>ayer 11:53</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://imgs.mongabay.com/wp-content/uploads/sites/25/2026/11/27180957/Julio-Carrizosa-Umana-AgenciaUNAL-261105-768x512.jpg" alt="Julio Carrizosa Umaña, el ambientalista que contribuyó a construir el sistema de parques nacionales de Colombia" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://es.mongabay.com/2026/11/julio-carrizosa-ambientalista-contribuyo-sistema-parques-nacionales-colombia/" target="_blank" rel="noopener">Julio Carrizosa Umaña, el ambientalista que contribuyó a construir el sistema de parques nacionales de Colombia</a>
+                </h3>
+
+                <p class="nota-resumen">En 2025, se registraron más de 1.2 millones de visitas en el Parque Nacional Corales del Rosario y San Bernardo, donde la gente va a nadar y bucear entre los arrecifes de coral de la costa caribeña de Colombia. Muchos menos visitantes llegan a Chingaza, en las montañas al este de Bogotá, donde los osos […]</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('943d2c29c6')">
+                  <span>Profundizar nota</span> <span id="flecha-943d2c29c6" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-943d2c29c6" class="caja-profundidad">
+                  
+                  <a href="https://es.mongabay.com/2026/11/julio-carrizosa-ambientalista-contribuyo-sistema-parques-nacionales-colombia/" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Mongabay Latam ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-0327375838">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="0327375838">
+                    <span onclick="calificar('0327375838', 1)">★</span>
+                    <span onclick="calificar('0327375838', 2)">★</span>
+                    <span onclick="calificar('0327375838', 3)">★</span>
+                    <span onclick="calificar('0327375838', 4)">★</span>
+                    <span onclick="calificar('0327375838', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('0327375838')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">El Mercurio</span>
+                  <span>hoy 04:51</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9yRXJmZmxJMVcyZzFuVGlQSVVBU1FHSmE4cXdJX3R5U3FFUy1GUWJHODdBeG1LWUtOaktINDVHUHRXRTdVZ2FqOVdFbW8?oc=5" target="_blank" rel="noopener">Deportes</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('0327375838')">
+                  <span>Profundizar nota</span> <span id="flecha-0327375838" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-0327375838" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9yRXJmZmxJMVcyZzFuVGlQSVVBU1FHSmE4cXdJX3R5U3FFUy1GUWJHODdBeG1LWUtOaktINDVHUHRXRTdVZ2FqOVdFbW8?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en El Mercurio ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-8d3d76095e">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="8d3d76095e">
+                    <span onclick="calificar('8d3d76095e', 1)">★</span>
+                    <span onclick="calificar('8d3d76095e', 2)">★</span>
+                    <span onclick="calificar('8d3d76095e', 3)">★</span>
+                    <span onclick="calificar('8d3d76095e', 4)">★</span>
+                    <span onclick="calificar('8d3d76095e', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('8d3d76095e')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">G5noticias</span>
+                  <span>hoy 00:17</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxNX3MwbWV0Umg5TGRhY2hxVGlpTGd5MUcyVnNRV3cyVlNFWk0ySlR0ODQ4ekttTGZzTlk1LThJaDFDUFlzdmI2NFV0c0JDdmZocWU3MS01MTBNVWJwTllMUWdOM0JTOVZUVHE3SF9uc05MREtCQmpWMFItLTE3emp6MXRySVdDTXRhSVFSVmN4YlpNaVIyaWJsYU5zcnhwM3lxOFBMRE1QUWZmZjcxWlpDVHJUcldUMXVuWFBITm1rRm51eWRxa2NRZlFwR3BhMmxnVXJleVR3?oc=5" target="_blank" rel="noopener">Amenazas y desastres: llaman a integrar ingeniería y naturaleza para construir territorios más resilientes</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('8d3d76095e')">
+                  <span>Profundizar nota</span> <span id="flecha-8d3d76095e" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-8d3d76095e" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxNX3MwbWV0Umg5TGRhY2hxVGlpTGd5MUcyVnNRV3cyVlNFWk0ySlR0ODQ4ekttTGZzTlk1LThJaDFDUFlzdmI2NFV0c0JDdmZocWU3MS01MTBNVWJwTllMUWdOM0JTOVZUVHE3SF9uc05MREtCQmpWMFItLTE3emp6MXRySVdDTXRhSVFSVmN4YlpNaVIyaWJsYU5zcnhwM3lxOFBMRE1QUWZmZjcxWlpDVHJUcldUMXVuWFBITm1rRm51eWRxa2NRZlFwR3BhMmxnVXJleVR3?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en G5noticias ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-6ec8e81fe5">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="6ec8e81fe5">
+                    <span onclick="calificar('6ec8e81fe5', 1)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 2)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 3)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 4)">★</span>
+                    <span onclick="calificar('6ec8e81fe5', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('6ec8e81fe5')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CIPER Chile</span>
+                  <span>ayer 13:20</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.ciperchile.cl/2026/11/28/y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol" target="_blank" rel="noopener">«Y usted, calladita»: el poder y los límites de lo aceptable en el debate electoral español</a>
+                </h3>
+
+                <p class="nota-resumen">La entrada «Y usted, calladita»: el poder y los límites de lo aceptable en el debate electoral español se publicó primero en CIPER Chile .</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('6ec8e81fe5')">
+                  <span>Profundizar nota</span> <span id="flecha-6ec8e81fe5" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-6ec8e81fe5" class="caja-profundidad">
+                  
+                  <a href="https://www.ciperchile.cl/2026/11/28/y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol/?utm_source=rss&amp;utm_medium=rss&amp;utm_campaign=y-usted-calladita-el-poder-y-los-limites-de-lo-aceptable-en-el-debate-electoral-espanol" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CIPER Chile ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-043b794b00">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="043b794b00">
+                    <span onclick="calificar('043b794b00', 1)">★</span>
+                    <span onclick="calificar('043b794b00', 2)">★</span>
+                    <span onclick="calificar('043b794b00', 3)">★</span>
+                    <span onclick="calificar('043b794b00', 4)">★</span>
+                    <span onclick="calificar('043b794b00', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('043b794b00')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Mongabay Latam</span>
+                  <span>ayer 11:40</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://imgs.mongabay.com/wp-content/uploads/sites/25/2026/10/26063248/Captura-de-pantalla-2026-10-25-a-las-11.32.08-p.m-768x512.png" alt="Contaminación por plásticos llega al fondo del mar: hallan residuos a miles de metros de profundidad en Argentina y Ecuador | Coyuntura ambiental" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://es.mongabay.com/2026/11/contaminacion-plasticos-fondo-mar-residuos-argentina-ecuador-coyuntura-ambiental/" target="_blank" rel="noopener">Contaminación por plásticos llega al fondo del mar: hallan residuos a miles de metros de profundidad en Argentina y Ecuador | Coyuntura ambiental</a>
+                </h3>
+
+                <p class="nota-resumen">La contaminación por plásticos llega hasta las profundidades del océano. Expediciones científicas en Argentina y Ecuador encontraron bolsas, envolturas de alimentos, recipientes, redes de pesca y otros residuos a profundidades que alcanzan los 4000 metros. En Argentina, incluso documentaron un casete VHS a casi 2600…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('043b794b00')">
+                  <span>Profundizar nota</span> <span id="flecha-043b794b00" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-043b794b00" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>tros bajo el mar. Los investigadores advierten que estos desechos […]</li></ul>
+                  <a href="https://es.mongabay.com/2026/11/contaminacion-plasticos-fondo-mar-residuos-argentina-ecuador-coyuntura-ambiental/" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Mongabay Latam ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-9e41fc9f87">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="9e41fc9f87">
+                    <span onclick="calificar('9e41fc9f87', 1)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 2)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 3)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 4)">★</span>
+                    <span onclick="calificar('9e41fc9f87', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('9e41fc9f87')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">El Mercurio</span>
+                  <span>hoy 00:50</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObHAxTVRYQm45eTN1ejR4akhZczU0X1lSX0sxb1ZuOGVwck1hbTZFTTAxSG9zR052ZDhNWERzRUI5OG9BeDVwSGllT09mazluemMtTExZVjhvRTlxaDB3SFllOWxyVmFvdWkybDZ6andtbTBlZDI0X3JwV1czN1hKQ3VaWVBjYUFzMzlHVk43d0ZoNkg4Y19PRVVkdk42Q085Ny1fSl9R?oc=5" target="_blank" rel="noopener">Cartas y Opinión Pág.2 - El Mercurio</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('9e41fc9f87')">
+                  <span>Profundizar nota</span> <span id="flecha-9e41fc9f87" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-9e41fc9f87" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMipgFBVV95cUxObHAxTVRYQm45eTN1ejR4akhZczU0X1lSX0sxb1ZuOGVwck1hbTZFTTAxSG9zR052ZDhNWERzRUI5OG9BeDVwSGllT09mazluemMtTExZVjhvRTlxaDB3SFllOWxyVmFvdWkybDZ6andtbTBlZDI0X3JwV1czN1hKQ3VaWVBjYUFzMzlHVk43d0ZoNkg4Y19PRVVkdk42Q085Ny1fSl9R?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en El Mercurio ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-d5a6bdb7b1">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="d5a6bdb7b1">
+                    <span onclick="calificar('d5a6bdb7b1', 1)">★</span>
+                    <span onclick="calificar('d5a6bdb7b1', 2)">★</span>
+                    <span onclick="calificar('d5a6bdb7b1', 3)">★</span>
+                    <span onclick="calificar('d5a6bdb7b1', 4)">★</span>
+                    <span onclick="calificar('d5a6bdb7b1', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('d5a6bdb7b1')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Infobae</span>
+                  <span>ayer 16:04</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxNcmhWWVB5eUdsT09OTnFJUjl6blowT1ZucDBVX19HYXFHR0VGWmprVmM2UXBfTlVscEpnOWREejFRN3B2ZXRhX0RTMHFyd1BQZ0VzUWYxb1hFaXhnRmdEb1RGRllBaUNpRDV6a0x4bG5NMUxTcDAzNkVRX1BmTkhVVVdnVnFGSnRISkVUb1NwTGdJd1kwbFlLZjA0NEFtWWotM2Z2cXJmeDZXR3dxMUhncWYxR3hXWnB1MlNPanFWdVktX244MW5YUTgtckxaTFl3b2FZY1JuUDJIaG9NNExRczlNcTM3Q0F2OE0wUtIBhwJBVV95cUxNdkJaVXJOUGljT0ZNZEFadFZCUW04Tzl2XzRRNzNSMVJEaVliMDZ6bmxpeFNpWEE0Wl9DRXRGNGxKMEhKdGZGMHBjU2txcHE3bVk4aDIxbW9hQ3lGRE1zYjhLeWhJVGxYX1E1QlYyXzNRQVBWOG13LVJlbVVTN3F6RFhZaEp5UjRKS1FuamQybEItZExSb0tJX2N5REEybkdjWlU1WVAyQkRwVnhXU0d3Qk16R0NFZUNtblExWkdGbEl1Ui1WNHdEc1RWSzNKdHdiZWdNV0NSaUV2aFVZR0had2Z4WHRGakF2M3JjVWVxUTJRWFlJTjJfbGdfWnlxY0VFWU4xQU5waw?oc=5" target="_blank" rel="noopener">El Niño amenaza con prolongar la sequía en la Amazonía y elevar el riesgo de incendios hasta 2027</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('d5a6bdb7b1')">
+                  <span>Profundizar nota</span> <span id="flecha-d5a6bdb7b1" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-d5a6bdb7b1" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxNcmhWWVB5eUdsT09OTnFJUjl6blowT1ZucDBVX19HYXFHR0VGWmprVmM2UXBfTlVscEpnOWREejFRN3B2ZXRhX0RTMHFyd1BQZ0VzUWYxb1hFaXhnRmdEb1RGRllBaUNpRDV6a0x4bG5NMUxTcDAzNkVRX1BmTkhVVVdnVnFGSnRISkVUb1NwTGdJd1kwbFlLZjA0NEFtWWotM2Z2cXJmeDZXR3dxMUhncWYxR3hXWnB1MlNPanFWdVktX244MW5YUTgtckxaTFl3b2FZY1JuUDJIaG9NNExRczlNcTM3Q0F2OE0wUtIBhwJBVV95cUxNdkJaVXJOUGljT0ZNZEFadFZCUW04Tzl2XzRRNzNSMVJEaVliMDZ6bmxpeFNpWEE0Wl9DRXRGNGxKMEhKdGZGMHBjU2txcHE3bVk4aDIxbW9hQ3lGRE1zYjhLeWhJVGxYX1E1QlYyXzNRQVBWOG13LVJlbVVTN3F6RFhZaEp5UjRKS1FuamQybEItZExSb0tJX2N5REEybkdjWlU1WVAyQkRwVnhXU0d3Qk16R0NFZUNtblExWkdGbEl1Ui1WNHdEc1RWSzNKdHdiZWdNV0NSaUV2aFVZR0had2Z4WHRGakF2M3JjVWVxUTJRWFlJTjJfbGdfWnlxY0VFWU4xQU5waw?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Infobae ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            </div></section>
+<section id="mundo" class="seccion-bloque"><div class="seccion-header"><h2 class="seccion-titulo"><span class="punto" style="background:#2A6FDB"></span>Geopolítica</h2><span class="seccion-cuenta">6 notas</span></div><div class="editorial-grid">
+            <article class="nota-card nota-portada" id="card-1186918df7">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="1186918df7">
+                    <span onclick="calificar('1186918df7', 1)">★</span>
+                    <span onclick="calificar('1186918df7', 2)">★</span>
+                    <span onclick="calificar('1186918df7', 3)">★</span>
+                    <span onclick="calificar('1186918df7', 4)">★</span>
+                    <span onclick="calificar('1186918df7', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('1186918df7')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">DW</span>
+                  <span>hoy 05:37</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.dw.com/es/en-irán-los-riesgos-del-matrimonio-infantil-se-agravan-por-la-guerra/a-80088464?maca=spa-rss-sp-top-547-rdf" target="_blank" rel="noopener">En Irán, los riesgos del matrimonio infantil se agravan por la guerra</a>
+                </h3>
+
+                <p class="nota-resumen">El conflicto, la pobreza y la interrupción de la escolarización podrían exponer a más niñas en Irán al riesgo de contraer matrimonio infantil, advierten los defensores de los derechos humanos.</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('1186918df7')">
+                  <span>Profundizar nota</span> <span id="flecha-1186918df7" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-1186918df7" class="caja-profundidad">
+                  
+                  <a href="https://www.dw.com/es/en-irán-los-riesgos-del-matrimonio-infantil-se-agravan-por-la-guerra/a-80088464?maca=spa-rss-sp-top-547-rdf" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en DW ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-4b0836379e">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="4b0836379e">
+                    <span onclick="calificar('4b0836379e', 1)">★</span>
+                    <span onclick="calificar('4b0836379e', 2)">★</span>
+                    <span onclick="calificar('4b0836379e', 3)">★</span>
+                    <span onclick="calificar('4b0836379e', 4)">★</span>
+                    <span onclick="calificar('4b0836379e', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('4b0836379e')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">BBC Mundo</span>
+                  <span>hoy 04:31</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/ed2c/live/4f90e270-ebb1-11f1-9cb2-49372dc53c39.jpg" alt="Muere Mike Love, cofundador y cantante de The Beach Boys, a los 85 años" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.bbc.com/mundo/articles/c68j4m2w8e7xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Muere Mike Love, cofundador y cantante de The Beach Boys, a los 85 años</a>
+                </h3>
+
+                <p class="nota-resumen">Era conocido por los éxitos de la banda estadounidense, entre los que se incluyen &quot;California Girls&quot;, &quot;Good Vibrations&quot; y &quot;I Get Around&quot;.</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('4b0836379e')">
+                  <span>Profundizar nota</span> <span id="flecha-4b0836379e" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-4b0836379e" class="caja-profundidad">
+                  
+                  <a href="https://www.bbc.com/mundo/articles/c68j4m2w8e7xo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en BBC Mundo ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-19bb31b8a7">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="19bb31b8a7">
+                    <span onclick="calificar('19bb31b8a7', 1)">★</span>
+                    <span onclick="calificar('19bb31b8a7', 2)">★</span>
+                    <span onclick="calificar('19bb31b8a7', 3)">★</span>
+                    <span onclick="calificar('19bb31b8a7', 4)">★</span>
+                    <span onclick="calificar('19bb31b8a7', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('19bb31b8a7')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">BBC News</span>
+                  <span>hoy 05:54</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7477/live/bada5500-eb5e-11f1-9cf7-135cfa88f02c.png" alt="Israeli leadership rivals begin talks to break election deadlock" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Israeli leadership rivals begin talks to break election deadlock</a>
+                </h3>
+
+                <p class="nota-resumen">Caretaker Prime Minister Benjamin Netanyahu and Gadi Eisenkot have begun crunch talks after the former proposed a unity government.</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('19bb31b8a7')">
+                  <span>Profundizar nota</span> <span id="flecha-19bb31b8a7" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-19bb31b8a7" class="caja-profundidad">
+                  
+                  <a href="https://www.bbc.co.uk/news/articles/c862pnqlx73wo?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en BBC News ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-66ca609f3d">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="66ca609f3d">
+                    <span onclick="calificar('66ca609f3d', 1)">★</span>
+                    <span onclick="calificar('66ca609f3d', 2)">★</span>
+                    <span onclick="calificar('66ca609f3d', 3)">★</span>
+                    <span onclick="calificar('66ca609f3d', 4)">★</span>
+                    <span onclick="calificar('66ca609f3d', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('66ca609f3d')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">CNN en Español</span>
+                  <span>hoy 05:08</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPQTVyeTFCUVBwQTFkcVhmaHdmTThMQmdhNUtkd2laTlU1TWhtNUVVWjJ4RkVoS2psWmlqSlhFNXkzWFBfeHY3UE1ZUmVYZkVzMjRPeVRqb3RXWFdpT3I1SkhkV01uVUtvWWlLcl9iSW5rVzlkLVFtdXdPX3UtNHFOa3FQZ3I0cWVCYVlrQ0xRSU9Dcmd0dl9adVBR?oc=5" target="_blank" rel="noopener">Muere un conductor de Uber estadounidense de origen somalí que fue agredido cerca de Minneapolis</a>
+                </h3>
+
+                <p class="nota-resumen"></p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('66ca609f3d')">
+                  <span>Profundizar nota</span> <span id="flecha-66ca609f3d" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-66ca609f3d" class="caja-profundidad">
+                  
+                  <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPQTVyeTFCUVBwQTFkcVhmaHdmTThMQmdhNUtkd2laTlU1TWhtNUVVWjJ4RkVoS2psWmlqSlhFNXkzWFBfeHY3UE1ZUmVYZkVzMjRPeVRqb3RXWFdpT3I1SkhkV01uVUtvWWlLcl9iSW5rVzlkLVFtdXdPX3UtNHFOa3FQZ3I0cWVCYVlrQ0xRSU9Dcmd0dl9adVBR?oc=5" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en CNN en Español ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-207acbcbb2">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="207acbcbb2">
+                    <span onclick="calificar('207acbcbb2', 1)">★</span>
+                    <span onclick="calificar('207acbcbb2', 2)">★</span>
+                    <span onclick="calificar('207acbcbb2', 3)">★</span>
+                    <span onclick="calificar('207acbcbb2', 4)">★</span>
+                    <span onclick="calificar('207acbcbb2', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('207acbcbb2')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">DW</span>
+                  <span>hoy 05:32</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.dw.com/es/38-millones-de-votantes-están-llamados-a-decidir-el-futuro-de-españa/live-80089302?maca=spa-rss-sp-top-547-rdf" target="_blank" rel="noopener">38 millones de votantes están llamados a decidir el futuro de España</a>
+                </h3>
+
+                <p class="nota-resumen">Las elecciones permitirán conformar el Parlamento que elegirá al presidente del Gobierno. Las mesas de votación estarán abiertas hasta las 20:00 horas.</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('207acbcbb2')">
+                  <span>Profundizar nota</span> <span id="flecha-207acbcbb2" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-207acbcbb2" class="caja-profundidad">
+                  
+                  <a href="https://www.dw.com/es/38-millones-de-votantes-están-llamados-a-decidir-el-futuro-de-españa/live-80089302?maca=spa-rss-sp-top-547-rdf" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en DW ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-ea7e993512">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="ea7e993512">
+                    <span onclick="calificar('ea7e993512', 1)">★</span>
+                    <span onclick="calificar('ea7e993512', 2)">★</span>
+                    <span onclick="calificar('ea7e993512', 3)">★</span>
+                    <span onclick="calificar('ea7e993512', 4)">★</span>
+                    <span onclick="calificar('ea7e993512', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('ea7e993512')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">BBC Mundo</span>
+                  <span>hoy 01:04</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://ichef.bbci.co.uk/ace/ws/240/cpsprodpb/8cda/live/86305ac0-e811-11f1-ab42-55d8d8278025.jpg" alt="Las visiones políticas contrapuestas que reflejan la España dividida que acude a las urnas este domingo" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.bbc.com/mundo/articles/cmq8lzgqjyv5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener">Las visiones políticas contrapuestas que reflejan la España dividida que acude a las urnas este domingo</a>
+                </h3>
+
+                <p class="nota-resumen">Las elecciones del domingo podrían suponer la entrada de un partido de extrema derecha en el gobierno español por primera vez en democracia.</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('ea7e993512')">
+                  <span>Profundizar nota</span> <span id="flecha-ea7e993512" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-ea7e993512" class="caja-profundidad">
+                  
+                  <a href="https://www.bbc.com/mundo/articles/cmq8lzgqjyv5o?at_medium=RSS&amp;at_campaign=rss" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en BBC Mundo ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            </div></section>
+<section id="cine" class="seccion-bloque"><div class="seccion-header"><h2 class="seccion-titulo"><span class="punto" style="background:#C98A12"></span>Cine</h2><span class="seccion-cuenta">6 notas</span></div><div class="editorial-grid">
+            <article class="nota-card nota-portada con-foto" id="card-a7cb2ff36b">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="a7cb2ff36b">
+                    <span onclick="calificar('a7cb2ff36b', 1)">★</span>
+                    <span onclick="calificar('a7cb2ff36b', 2)">★</span>
+                    <span onclick="calificar('a7cb2ff36b', 3)">★</span>
+                    <span onclick="calificar('a7cb2ff36b', 4)">★</span>
+                    <span onclick="calificar('a7cb2ff36b', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('a7cb2ff36b')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/35b440/pika/1024_2000.jpeg" alt="La primera película de &#x27;Pokémon&#x27; acabó con la vida de dos niños por culpa de Burger King" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Espinof</span>
+                  <span>hoy 05:30</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.espinof.com/divulgacion/primera-pelicula-pokemon-acabo-vida-dos-ninos-culpa-burger-king" target="_blank" rel="noopener">La primera película de &#x27;Pokémon&#x27; acabó con la vida de dos niños por culpa de Burger King</a>
+                </h3>
+
+                <p class="nota-resumen">Si viviste el final de los 90, sabes que la cultura pop pertenecía a &#x27;Pokémon&#x27; . No solo a los videojuegos que arrasaron en Game Boy, sino también al anime, el merchandising y absolutamente a cualquier conversación pre-adolescente en el colegio. Obviamente, todos los implicados decidieron ir a la conquista del cine:…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('a7cb2ff36b')">
+                  <span>Profundizar nota</span> <span id="flecha-a7cb2ff36b" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-a7cb2ff36b" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>a 1998 y la modesta peliculita con un presupuesto de 5 millones de dólares acabó recaudando 172 millones en todo el mundo. Pero claro, no todo iba a ser &quot;Pika pika&quot; y felicidad. Aquí tú eres el king Todo el mundo quiso su tajada correspondiente de &#x27;Pokémon: La película&#x27;, y los de</li></ul>
+                  <a href="https://www.espinof.com/divulgacion/primera-pelicula-pokemon-acabo-vida-dos-ninos-culpa-burger-king" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Espinof ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-7161e315a4">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="7161e315a4">
+                    <span onclick="calificar('7161e315a4', 1)">★</span>
+                    <span onclick="calificar('7161e315a4', 2)">★</span>
+                    <span onclick="calificar('7161e315a4', 3)">★</span>
+                    <span onclick="calificar('7161e315a4', 4)">★</span>
+                    <span onclick="calificar('7161e315a4', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('7161e315a4')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Variety</span>
+                  <span>hoy 06:01</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://variety.com/wp-content/uploads/2026/11/Sinerona2.jpg" alt="Yosep Anggi Noen’s ‘Tiket Satu Arah,’ Anggita Puri’s ‘Satu per Satu’ Are First Films for Indonesia’s Sinerona" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://variety.com/2026/film/markets-festivals/yosep-anggi-noen-tiket-satu-arah-sinerona-slate-1236960325/" target="_blank" rel="noopener">Yosep Anggi Noen’s ‘Tiket Satu Arah,’ Anggita Puri’s ‘Satu per Satu’ Are First Films for Indonesia’s Sinerona</a>
+                </h3>
+
+                <p class="nota-resumen">Yosep Anggi Noen’s “Tiket Satu Arah,” about people who move to Jakarta to make a living, and Anggita Puri’s “Satu per Satu,” about a teenage girl’s recovery from trauma, are the first two projects for Sinerona, a new Indonesian consortium that backs new production houses. Both were presented at JAFF Market in…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('7161e315a4')">
+                  <span>Profundizar nota</span> <span id="flecha-7161e315a4" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-7161e315a4" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>a, where Sinerona […]</li></ul>
+                  <a href="https://variety.com/2026/film/markets-festivals/yosep-anggi-noen-tiket-satu-arah-sinerona-slate-1236960325/" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Variety ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-ac3b213a83">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="ac3b213a83">
+                    <span onclick="calificar('ac3b213a83', 1)">★</span>
+                    <span onclick="calificar('ac3b213a83', 2)">★</span>
+                    <span onclick="calificar('ac3b213a83', 3)">★</span>
+                    <span onclick="calificar('ac3b213a83', 4)">★</span>
+                    <span onclick="calificar('ac3b213a83', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('ac3b213a83')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Espinof</span>
+                  <span>ayer 18:30</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/cf7e9a/linternas/1024_2000.jpeg" alt="A simple vista, &#x27;Linternas&#x27; tiene un agujero de guion como una catedral. Pero creo que hay una explicación si aceptamos que este personaje es una mentirosa de cuidado" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.espinof.com/series-de-ficcion/linternas-tiene-agujero-guion-como-catedral-tiene-sentido-aceptamos-que-su-protagonista-mentirosa-cuidado" target="_blank" rel="noopener">A simple vista, &#x27;Linternas&#x27; tiene un agujero de guion como una catedral. Pero creo que hay una explicación si aceptamos que este personaje es una mentirosa de cuidado</a>
+                </h3>
+
+                <p class="nota-resumen">Los cambios en la dirección de DC Studios con la salida de James Gunn y Peter Safran deja un futuro incierto para muchas de sus producciones. Una de las mayores perjudicadas podría ser &#x27;Linternas&#x27; , que a nivel personal me ha parecido una de las mejores series de este 2026 y desde luego una introducción brillante al…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('ac3b213a83')">
+                  <span>Profundizar nota</span> <span id="flecha-ac3b213a83" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-ac3b213a83" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>iverso de los Linternas Verde s en este nuevo Universo DC. Una serie detectivesca con sus buenos puntos de ciencia ficción, un reparto brillante y más de un misterio aún por resolver. Entre otros, el personaje de Laura Linney , que para mí continúa generando más preguntas que res</li></ul>
+                  <a href="https://www.espinof.com/series-de-ficcion/linternas-tiene-agujero-guion-como-catedral-tiene-sentido-aceptamos-que-su-protagonista-mentirosa-cuidado" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Espinof ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-c8c9255265">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="c8c9255265">
+                    <span onclick="calificar('c8c9255265', 1)">★</span>
+                    <span onclick="calificar('c8c9255265', 2)">★</span>
+                    <span onclick="calificar('c8c9255265', 3)">★</span>
+                    <span onclick="calificar('c8c9255265', 4)">★</span>
+                    <span onclick="calificar('c8c9255265', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('c8c9255265')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Variety</span>
+                  <span>hoy 05:55</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://variety.com/wp-content/uploads/2026/11/Magma-Panel.jpg" alt="Indonesian Film ‘Pernikahan Berdarah,’ Faded to Red, Gets Second Life as ‘Qodrat’ Director Charles Gozali Calls Out Archive Neglect at JAFF Market" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://variety.com/2026/film/markets-festivals/indonesian-film-faded-red-second-life-bali-restoration-lab-1236960327/" target="_blank" rel="noopener">Indonesian Film ‘Pernikahan Berdarah,’ Faded to Red, Gets Second Life as ‘Qodrat’ Director Charles Gozali Calls Out Archive Neglect at JAFF Market</a>
+                </h3>
+
+                <p class="nota-resumen">A German restoration specialist based in Bali is trying to coax the original colors back into the only remaining copy of “Pernikahan Berdarah,” a 1987 Indonesian film whose image has decayed to a single shade of red. For “Qodrat” director Charles Gozali, the job is personal: the film comes from Garuda Film, the…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('c8c9255265')">
+                  <span>Profundizar nota</span> <span id="flecha-c8c9255265" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-c8c9255265" class="caja-profundidad">
+                  <ul class="puntos-lista"><li> led […]</li></ul>
+                  <a href="https://variety.com/2026/film/markets-festivals/indonesian-film-faded-red-second-life-bali-restoration-lab-1236960327/" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Variety ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-170f18498f">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="170f18498f">
+                    <span onclick="calificar('170f18498f', 1)">★</span>
+                    <span onclick="calificar('170f18498f', 2)">★</span>
+                    <span onclick="calificar('170f18498f', 3)">★</span>
+                    <span onclick="calificar('170f18498f', 4)">★</span>
+                    <span onclick="calificar('170f18498f', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('170f18498f')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Espinof</span>
+                  <span>ayer 17:00</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/c3cc0c/kising/1024_2000.jpeg" alt="El beso de Sauron a Celeborn en &#x27;El Señor de los Anillos: Los anillos de poder&#x27;: Charlie Vickers explica su perturbador significado" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.espinof.com/actores-y-actrices/beso-sauron-a-celeborn-senor-anillos-anillos-poder-charlie-vickers-explica-su-perturbador-significado" target="_blank" rel="noopener">El beso de Sauron a Celeborn en &#x27;El Señor de los Anillos: Los anillos de poder&#x27;: Charlie Vickers explica su perturbador significado</a>
+                </h3>
+
+                <p class="nota-resumen">La maldad de Sauron no conoce límites y tampoco necesita recurrir siempre a la fuerza para demostrarlo. El sexto episodio de la tercera temporada de &#x27;El Señor de los Anillos: Los anillos de poder&#x27; ha dejado una de las secuencias más incómodas y sorprendentes de la serie de Prime Video: el beso que el Señor Oscuro,…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('170f18498f')">
+                  <span>Profundizar nota</span> <span id="flecha-170f18498f" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-170f18498f" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>rpretado por Charlie Vickers, da a Celeborn (Jamie Campbell Bower) después de someterlo a una brutal sesión de tortura . Una escena cuyo significado va mucho más allá de lo que muestra en pantalla y que su protagonista ha querido explicar. La historia viene de los capítulos anter</li></ul>
+                  <a href="https://www.espinof.com/actores-y-actrices/beso-sauron-a-celeborn-senor-anillos-anillos-poder-charlie-vickers-explica-su-perturbador-significado" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Espinof ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-e8b6e29337">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="e8b6e29337">
+                    <span onclick="calificar('e8b6e29337', 1)">★</span>
+                    <span onclick="calificar('e8b6e29337', 2)">★</span>
+                    <span onclick="calificar('e8b6e29337', 3)">★</span>
+                    <span onclick="calificar('e8b6e29337', 4)">★</span>
+                    <span onclick="calificar('e8b6e29337', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('e8b6e29337')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Variety</span>
+                  <span>hoy 05:40</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://variety.com/wp-content/uploads/2026/11/Jangan-Lupa-Maghrib-poster.jpg" alt="Reza Rahadian’s Gambar Gerak Unveils His Sophomore Directorial Feature ‘Casparina,’ ‘Jangan Lupa Maghrib’ and Prison Island Doc (EXCLUSIVE)" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://variety.com/2026/film/markets-festivals/reza-rahadian-casparina-prison-island-doc-jaff-market-1236960311/" target="_blank" rel="noopener">Reza Rahadian’s Gambar Gerak Unveils His Sophomore Directorial Feature ‘Casparina,’ ‘Jangan Lupa Maghrib’ and Prison Island Doc (EXCLUSIVE)</a>
+                </h3>
+
+                <p class="nota-resumen">Indonesian actor-turned-director Reza Rahadian’s production company Gambar Gerak unveiled four projects, including his sophomore feature “Casparina,” at JAFF Market 2026 in Yogyakarta. Rahadian and producer Arya Ibrahim founded the company in 2020. Its first feature, Rahadian’s directorial debut “Pangku” (On Your…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('e8b6e29337')">
+                  <span>Profundizar nota</span> <span id="flecha-e8b6e29337" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-e8b6e29337" class="caja-profundidad">
+                  <ul class="puntos-lista"><li> won four awards at the 2025 Busan International Film Festival: the KB Vision […]</li></ul>
+                  <a href="https://variety.com/2026/film/markets-festivals/reza-rahadian-casparina-prison-island-doc-jaff-market-1236960311/" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Variety ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            </div></section>
+<section id="tecnologia" class="seccion-bloque"><div class="seccion-header"><h2 class="seccion-titulo"><span class="punto" style="background:#7A4FD6"></span>Tecnología</h2><span class="seccion-cuenta">6 notas</span></div><div class="editorial-grid">
+            <article class="nota-card nota-portada con-foto" id="card-bdac95430a">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="bdac95430a">
+                    <span onclick="calificar('bdac95430a', 1)">★</span>
+                    <span onclick="calificar('bdac95430a', 2)">★</span>
+                    <span onclick="calificar('bdac95430a', 3)">★</span>
+                    <span onclick="calificar('bdac95430a', 4)">★</span>
+                    <span onclick="calificar('bdac95430a', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('bdac95430a')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/c4d10b/mapa/1024_2000.jpeg" alt="En Europa se muere más gente de la que nace, en un mapa" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Xataka</span>
+                  <span>hoy 06:00</span>
+                </div>
+
+                
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.xataka.com/magnet/europa-se-muere-gente-que-nace-mapa" target="_blank" rel="noopener">En Europa se muere más gente de la que nace, en un mapa</a>
+                </h3>
+
+                <p class="nota-resumen">En 1990, en la UE nacían 5,1 millones de bebés al año. Hoy nacen 3,6 millones, un 30,2% menos. La fecundidad de hijos por mujer es de 1,34 hijos y está en su mínimo histórico de la serie de Eurostat y se nota en gráficos como este, que tiene un título catastrófico pero tiene trampa: ¿está muriendo tu región? que…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('bdac95430a')">
+                  <span>Profundizar nota</span> <span id="flecha-bdac95430a" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-bdac95430a" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>a los nacimientos y las defunciones de las regiones de Europa. La buena noticia es que que una región tenga saldo natural negativo no significa que se vacíe y se muera: puede crecer si recibe migrantes. De hecho, en lo global Europa no solo se está muriendo, sino que está crecien</li></ul>
+                  <a href="https://www.xataka.com/magnet/europa-se-muere-gente-que-nace-mapa" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Xataka ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-f29a05e532">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="f29a05e532">
+                    <span onclick="calificar('f29a05e532', 1)">★</span>
+                    <span onclick="calificar('f29a05e532', 2)">★</span>
+                    <span onclick="calificar('f29a05e532', 3)">★</span>
+                    <span onclick="calificar('f29a05e532', 4)">★</span>
+                    <span onclick="calificar('f29a05e532', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('f29a05e532')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Ars Technica</span>
+                  <span>ayer 09:00</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://cdn.arstechnica.net/wp-content/uploads/2026/11/IMG_9931-1152x648-1795408102.jpeg" alt="2026 Kindle Paperwhite review: Page-turn buttons are back, for a price" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://arstechnica.com/gadgets/2026/11/2026-kindle-paperwhite-review-page-turn-buttons-are-back-for-a-price/" target="_blank" rel="noopener">2026 Kindle Paperwhite review: Page-turn buttons are back, for a price</a>
+                </h3>
+
+                <p class="nota-resumen">Kindles are getting costlier faster than they&#x27;re getting better.</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('f29a05e532')">
+                  <span>Profundizar nota</span> <span id="flecha-f29a05e532" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-f29a05e532" class="caja-profundidad">
+                  
+                  <a href="https://arstechnica.com/gadgets/2026/11/2026-kindle-paperwhite-review-page-turn-buttons-are-back-for-a-price/" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Ars Technica ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-cd7f70290d">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="cd7f70290d">
+                    <span onclick="calificar('cd7f70290d', 1)">★</span>
+                    <span onclick="calificar('cd7f70290d', 2)">★</span>
+                    <span onclick="calificar('cd7f70290d', 3)">★</span>
+                    <span onclick="calificar('cd7f70290d', 4)">★</span>
+                    <span onclick="calificar('cd7f70290d', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('cd7f70290d')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Xataka</span>
+                  <span>hoy 05:30</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/3aed2b/televisores-miniled2/1024_2000.jpeg" alt="&quot;El Micro RGB va a venir en el futuro a pasos agigantados&quot;. Pablo Requejo, director de marketing de ventas en Samsung" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.xataka.com/televisores/micro-rgb-va-a-venir-futuro-a-pasos-agigantados-pablo-requejo-director-marketing-ventas-samsung" target="_blank" rel="noopener">&quot;El Micro RGB va a venir en el futuro a pasos agigantados&quot;. Pablo Requejo, director de marketing de ventas en Samsung</a>
+                </h3>
+
+                <p class="nota-resumen">El mercado de los televisores está viviendo un proceso de transformación empujado por la meteórica evolución de la tecnología MiniLED , que ha dado un golpe en la mesa ofreciendo una excelente calidad de imagen a unos precios más bajos y en un formato más grande. El MiniLED se ha encontrado a una gama media y baja…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('cd7f70290d')">
+                  <span>Profundizar nota</span> <span id="flecha-cd7f70290d" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-cd7f70290d" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>ncada en los LED tradicionales y a una gama alta adormecida en sus prestaciones ante la falta de competencia para el OLED . Samsung nos ha revelado algunos datos del efecto que el MiniLED ha tenido en el mercado de televisores: el LCD básico ha perdido diez puntos de peso en el c</li></ul>
+                  <a href="https://www.xataka.com/televisores/micro-rgb-va-a-venir-futuro-a-pasos-agigantados-pablo-requejo-director-marketing-ventas-samsung" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Xataka ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-b3a46f888d">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="b3a46f888d">
+                    <span onclick="calificar('b3a46f888d', 1)">★</span>
+                    <span onclick="calificar('b3a46f888d', 2)">★</span>
+                    <span onclick="calificar('b3a46f888d', 3)">★</span>
+                    <span onclick="calificar('b3a46f888d', 4)">★</span>
+                    <span onclick="calificar('b3a46f888d', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('b3a46f888d')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Xataka</span>
+                  <span>hoy 05:26</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/b268e3/gemini_generated_image_5fm2j85fm2j85fm2/1024_2000.jpeg" alt="Aragón montará un gimnasio para robots en 2027 donde aprenderán el oficio de los operarios de las fábricas" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.xataka.com/robotica-e-ia/aragon-montara-gimnasio-para-robots-2027-donde-aprenderan-oficio-operarios-fabricas" target="_blank" rel="noopener">Aragón montará un gimnasio para robots en 2027 donde aprenderán el oficio de los operarios de las fábricas</a>
+                </h3>
+
+                <p class="nota-resumen">Los prototipos e invenciones pueden dejarnos con la boca abierta, pero la auténtica hora de la verdad llega con el salto del laboratorio a la fábrica. Y en el caso de los robots, con todo el sentido del mundo: la carrera de los robots humanoides tiene como objetivo automatizar tareas de la manufactura hasta ahora…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('b3a46f888d')">
+                  <span>Profundizar nota</span> <span id="flecha-b3a46f888d" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-b3a46f888d" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>nadas a los operarios humanos. La única forma de tener éxito es con un exhaustivo entrenamiento y en Huesca los robots van a tener un sitio:el NEURA Gym Aragón . Date de alta sin matrícula . El viernes, la compañía alemana Neura Robotics junto al Gobierno regional y Grupo Costa h</li></ul>
+                  <a href="https://www.xataka.com/robotica-e-ia/aragon-montara-gimnasio-para-robots-2027-donde-aprenderan-oficio-operarios-fabricas" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Xataka ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-ef20fde598">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="ef20fde598">
+                    <span onclick="calificar('ef20fde598', 1)">★</span>
+                    <span onclick="calificar('ef20fde598', 2)">★</span>
+                    <span onclick="calificar('ef20fde598', 3)">★</span>
+                    <span onclick="calificar('ef20fde598', 4)">★</span>
+                    <span onclick="calificar('ef20fde598', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('ef20fde598')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Xataka</span>
+                  <span>hoy 05:00</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/5492c3/orca-marina/1024_2000.jpeg" alt="Una orca apareció en Escocia y sus dientes decían que tenía 50 años. Las bombas nucleares de la Guerra Fría demostraron que nos faltaban 15" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.xataka.com/ecologia-y-naturaleza/orca-aparecio-escocia-sus-dientes-decian-que-tenia-50-anos-bombas-nucleares-guerra-fria-demostraron-que-nos-faltaban-15" target="_blank" rel="noopener">Una orca apareció en Escocia y sus dientes decían que tenía 50 años. Las bombas nucleares de la Guerra Fría demostraron que nos faltaban 15</a>
+                </h3>
+
+                <p class="nota-resumen">Durante décadas, la biología marina ha leído los dientes de los cetáceos como si fueran los troncos de los árboles , ya que contando las diferentes capas de crecimiento se puede estimar la edad perfectamente. Pero esto ha cambiado radicalmente gracias al rastro radiactivo que dejaron las bombas atómicas de la Guerra…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('ef20fde598')">
+                  <span>Profundizar nota</span> <span id="flecha-ef20fde598" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-ef20fde598" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>ía en la dentina de una orca que se quedó varada en la costa de Escocia y que se vio que era quince años mayor de lo que marcaban sus dientes. Un auténtico misterio. El protagonista de la investigación no tiene un nombre popular, más allá de la referencia que se le asignó cuando </li></ul>
+                  <a href="https://www.xataka.com/ecologia-y-naturaleza/orca-aparecio-escocia-sus-dientes-decian-que-tenia-50-anos-bombas-nucleares-guerra-fria-demostraron-que-nos-faltaban-15" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Xataka ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+            <article class="nota-card " id="card-af6e95193f">
+              <div class="menu-pos">
+                <button class="btn-tres-puntos" onclick="toggleMenu(this, event)" title="Opciones de la nota">⋮</button>
+                <div class="menu-desplegable">
+                  <div class="menu-label">Calificar interés:</div>
+                  <div class="estrellas" data-id="af6e95193f">
+                    <span onclick="calificar('af6e95193f', 1)">★</span>
+                    <span onclick="calificar('af6e95193f', 2)">★</span>
+                    <span onclick="calificar('af6e95193f', 3)">★</span>
+                    <span onclick="calificar('af6e95193f', 4)">★</span>
+                    <span onclick="calificar('af6e95193f', 5)">★</span>
+                  </div>
+                  <button class="btn-eliminar" onclick="eliminarNota('af6e95193f')">
+                    ✕ Eliminar de mi feed
+                  </button>
+                </div>
+              </div>
+
+              
+
+              <div class="nota-contenido">
+                <div class="nota-top">
+                  <span class="nota-fuente">Xataka</span>
+                  <span>hoy 04:00</span>
+                </div>
+
+                
+                <div class="foto-contenedor">
+                  <img src="https://i.blogs.es/774f2b/bya_tarmac/1024_2000.png" alt="He viajado a Toulouse para conocer un avión que quiere volar sin una gota de combustible: funciona con hidrógeno" class="foto-img" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+
+                <h3 class="nota-titulo">
+                  <a href="https://www.xataka.com/energia/he-viajado-a-toulouse-para-conocer-avion-que-quiere-volar-gota-combustible-funciona-hidrogeno" target="_blank" rel="noopener">He viajado a Toulouse para conocer un avión que quiere volar sin una gota de combustible: funciona con hidrógeno</a>
+                </h3>
+
+                <p class="nota-resumen">Amanece en Toulouse. Sobre esta ciudad, el 9 de octubre de 1890 se elevó en el aire el primer prototipo de avión de la historia. Su creador, un ingeniero local llamado Clément Ader, consiguió planear unos 50 metros basándose en el vuelo de los murciélagos. Más de cien años después, Toulouse se ha convertido en todo un…</p>
+
+                <button class="btn-profundizar" onclick="toggleProfundidad('af6e95193f')">
+                  <span>Profundizar nota</span> <span id="flecha-af6e95193f" class="flecha-rotar">▾</span>
+                </button>
+
+                <div id="prof-af6e95193f" class="caja-profundidad">
+                  <ul class="puntos-lista"><li>símbolo de la aviación . La enorme actividad del sector la sitúa como la capital europea de la aeronáutica y entre sus límites han desarrollado verdaderos mitos del cielo como el Caravelle, el Concorde y las familias Airbus (también el Beluga XL , con esa apariencia tan caracterí</li></ul>
+                  <a href="https://www.xataka.com/energia/he-viajado-a-toulouse-para-conocer-avion-que-quiere-volar-gota-combustible-funciona-hidrogeno" target="_blank" rel="noopener" class="btn-leer-origen">
+                    Leer nota completa en Xataka ↗
+                  </a>
+                </div>
+              </div>
+            </article>
+            </div></section>
+</main>
+
+<footer class="pie-editorial">
+  <div class="contenedor">
+    <p class="pie-fin">Eso es todo por hoy.</p>
+    <p class="pie-sub">La próxima edición saldrá mañana temprano.</p>
+    <div style="margin-bottom: 28px;">
+      <button class="btn-preferencias" onclick="verPreferencias()">
+        ⚙️ Ver mis notas y preferencias de IA
+      </button>
+    </div>
+    <div style="margin-top:24px;"><h4 style="font:600 13px Inter,sans-serif; text-transform:uppercase; margin-bottom:8px; color:var(--apagado);">Ediciones anteriores</h4><ul style="list-style:none; padding:0; margin:0;"><li style="display:inline-block; margin-right:12px;"><a href="../index.html" style="color:var(--acento);">Edición de hoy</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-29.html" style="color:var(--tinta-suave);">29 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-28.html" style="color:var(--tinta-suave);">28 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-27.html" style="color:var(--tinta-suave);">27 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-26.html" style="color:var(--tinta-suave);">26 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-25.html" style="color:var(--tinta-suave);">25 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-24.html" style="color:var(--tinta-suave);">24 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-23.html" style="color:var(--tinta-suave);">23 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-22.html" style="color:var(--tinta-suave);">22 nov</a></li><li style="display:inline-block; margin-right:12px;"><a href="2026-11-21.html" style="color:var(--tinta-suave);">21 nov</a></li></ul></div>
+    <details style="margin-top:20px; font-size:13px; color:var(--apagado);"><summary>6 aviso(s) de fuentes</summary><ul><li>IA en «Chile»: 404 NOT_FOUND. {&#x27;error&#x27;: {&#x27;code&#x27;: 404, &#x27;message&#x27;: &#x27;This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).&#x27;, &#x27;status&#x27;: &#x27;NOT_FOUND&#x27;}}</li><li>IA en «Congreso Nacional»: 404 NOT_FOUND. {&#x27;error&#x27;: {&#x27;code&#x27;: 404, &#x27;message&#x27;: &#x27;This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).&#x27;, &#x27;status&#x27;: &#x27;NOT_FOUND&#x27;}}</li><li>IA en «Medioambiente»: 404 NOT_FOUND. {&#x27;error&#x27;: {&#x27;code&#x27;: 404, &#x27;message&#x27;: &#x27;This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).&#x27;, &#x27;status&#x27;: &#x27;NOT_FOUND&#x27;}}</li><li>IA en «Geopolítica»: 404 NOT_FOUND. {&#x27;error&#x27;: {&#x27;code&#x27;: 404, &#x27;message&#x27;: &#x27;This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).&#x27;, &#x27;status&#x27;: &#x27;NOT_FOUND&#x27;}}</li><li>IA en «Cine»: 404 NOT_FOUND. {&#x27;error&#x27;: {&#x27;code&#x27;: 404, &#x27;message&#x27;: &#x27;This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).&#x27;, &#x27;status&#x27;: &#x27;NOT_FOUND&#x27;}}</li><li>IA en «Tecnología»: 404 NOT_FOUND. {&#x27;error&#x27;: {&#x27;code&#x27;: 404, &#x27;message&#x27;: &#x27;This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).&#x27;, &#x27;status&#x27;: &#x27;NOT_FOUND&#x27;}}</li></ul></details>
+  </div>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const STORAGE_RATINGS = 'boletin_ratings_v1';
+const STORAGE_DISMISSED = 'boletin_dismissed_v1';
+
+function obtenerRatings() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_RATINGS) || '{}'); }
+  catch(e) { return {}; }
+}
+
+function obtenerDismissed() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_DISMISSED) || '[]'); }
+  catch(e) { return []; }
+}
+
+function mostrarToast(msg) {
+  const t = document.getElementById('toast');
+  if(!t) return;
+  t.innerText = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2200);
+}
+
+function toggleMenu(btn, e) {
+  e.stopPropagation();
+  const menu = btn.nextElementSibling;
+  document.querySelectorAll('.menu-desplegable.activo').forEach(m => {
+    if(m !== menu) m.classList.remove('activo');
+  });
+  menu.classList.toggle('activo');
+}
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('.menu-desplegable.activo').forEach(m => m.classList.remove('activo'));
+});
+
+function calificar(id, estrellas) {
+  const ratings = obtenerRatings();
+  ratings[id] = estrellas;
+  localStorage.setItem(STORAGE_RATINGS, JSON.stringify(ratings));
+  actualizarEstrellasUI(id, estrellas);
+  mostrarToast(`Guardada: ${estrellas} estrella(s) ⭐`);
+}
+
+function actualizarEstrellasUI(id, estrellas) {
+  const cont = document.querySelector(`.estrellas[data-id="${id}"]`);
+  if (!cont) return;
+  const spans = cont.querySelectorAll('span');
+  spans.forEach((s, idx) => {
+    s.classList.toggle('activo', idx < estrellas);
+  });
+}
+
+function eliminarNota(id) {
+  const card = document.getElementById(`card-${id}`);
+  if (!card) return;
+  card.classList.add('fade-out');
+  setTimeout(() => {
+    card.style.display = 'none';
+  }, 300);
+  const dismissed = obtenerDismissed();
+  if(!dismissed.includes(id)) {
+    dismissed.push(id);
+    localStorage.setItem(STORAGE_DISMISSED, JSON.stringify(dismissed));
+  }
+  mostrarToast('Nota eliminada de tu feed');
+}
+
+function toggleProfundidad(id) {
+  const caja = document.getElementById(`prof-${id}`);
+  const flecha = document.getElementById(`flecha-${id}`);
+  if(!caja) return;
+  const abierta = caja.classList.toggle('visible');
+  if(flecha) flecha.classList.toggle('abierto', abierta);
+}
+
+function verPreferencias() {
+  const ratings = obtenerRatings();
+  const dismissed = obtenerDismissed();
+  const totalNotas = Object.keys(ratings).length;
+  alert(
+    `📊 Tus preferencias guardadas:\n\n` +
+    `• Noticias calificadas con estrellas: ${totalNotas}\n` +
+    `• Noticias descartadas de tu feed: ${dismissed.length}\n\n` +
+    `¡Gemini utilizará este historial para afinar la selección en tus próximas ediciones!`
+  );
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const dismissed = obtenerDismissed();
+  dismissed.forEach(id => {
+    const card = document.getElementById(`card-${id}`);
+    if(card) card.style.display = 'none';
+  });
+
+  const ratings = obtenerRatings();
+  Object.keys(ratings).forEach(id => {
+    actualizarEstrellasUI(id, ratings[id]);
+  });
+});
+</script>
+</body>
+</html>
