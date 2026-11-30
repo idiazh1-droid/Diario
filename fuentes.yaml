@@ -1,94 +1,101 @@
 # Edita este archivo para cambiar secciones y fuentes. No hace falta tocar el código.
+#
+# Cada fuente admite:
+#   url:       dirección RSS directa (entrega extracto, por lo tanto mejor resumen)
+#   dominio:   sitio sin RSS o con RSS roto. Usa Google News filtrado por ese sitio (solo titulares)
+#   busqueda:  búsqueda libre en Google News, por ejemplo "litio Chile"
+# Si una fuente tiene url y dominio, usa la url y, si falla, recurre al dominio.
+#
+# Cada sección tiene:
+#   criterio:  qué SÍ debe incluir
+#   excluir:   qué NO debe incluir (la IA descarta lo que no cumpla, aunque la fuente lo publique)
+#   horas:     antigüedad máxima de las notas (opcional)
 
 ajustes:
-  modelo: gemini-2.5-flash
-  horas: 36              # antigüedad máxima de una nota
-  notas_por_seccion: 6   # tope estándar por sección
+  # Se usa la IA según qué clave exista en GitHub Secrets: ANTHROPIC_API_KEY o GEMINI_API_KEY.
+  # Si un modelo deja de existir, el script prueba el siguiente y luego busca uno vigente.
+  modelos_anthropic: [claude-haiku-5-5]
+  modelos_gemini: [gemini-3.8-flash, gemini-flash-latest]
+  horas: 30              # antigüedad máxima de una nota
+  notas_por_seccion: 6   # tope por sección: el boletín siempre termina
   max_por_fuente: 8      # candidatas que se toman de cada fuente
-  max_candidatas: 35     # candidatas entregadas a la IA para seleccionar
+  max_candidatas: 30     # candidatas por sección que se entregan a la IA
+  dias_sin_repetir: 4    # no se repite una nota ya mostrada en los últimos N días
 
 secciones:
   - id: chile
     nombre: Chile
     color: "#C8374A"
-    notas: 11            # 11 notas (6 base + 5 adicionales de política nacional)
     criterio: >
-      Hechos nacionales de alto impacto en Chile: política de gobierno y oposición, economía,
-      seguridad pública, justicia, reformas sociales, salud, educación y energía.
-      Excluye farándula, deportes y notas de crónica roja menor.
+      Hechos ocurridos en Chile o que afecten directamente a Chile: política, economía,
+      seguridad, salud, educación, justicia, energía y vivienda.
+    excluir: >
+      Noticias sobre otros países, aunque las publique un medio chileno. Farándula, deportes,
+      horóscopo, policiales menores, notas de servicio y columnas de opinión.
     fuentes:
-      - nombre: El Mercurio
-        dominio: elmercurio.com
-      - nombre: Las Últimas Noticias
-        dominio: lun.com
-      - nombre: CIPER Chile
-        url: https://www.ciperchile.cl/feed/
-        dominio: ciperchile.cl
       - nombre: La Tercera
+        url: https://www.latercera.com/arc/outboundfeeds/rss/category/nacional/?outputType=xml
         dominio: latercera.com
-      - nombre: BioBioChile
-        dominio: biobiochile.cl
+      - nombre: La Tercera
+        url: https://www.latercera.com/arc/outboundfeeds/rss/category/politica/?outputType=xml
+      - nombre: El Mostrador
+        url: https://www.elmostrador.cl/feed/
+        dominio: elmostrador.cl
       - nombre: CNN Chile
         dominio: cnnchile.com
+      - nombre: BioBioChile
+        dominio: biobiochile.cl
+      - nombre: Cooperativa
+        dominio: cooperativa.cl
 
   - id: congreso
     nombre: Congreso Nacional
-    color: "#8B1E3F"
-    notas: 6
+    color: "#8A5A3C"
+    modo: congreso
+    horas: 36
     criterio: >
-      Actividad legislativa y leyes en Chile. Prioriza y desglosa:
-      a) Proyectos de ley que están siendo discutidos o votados en la Cámara de Diputadas y Diputados (sala o comisiones).
-      b) Proyectos y reformas que están en debate o votación en el Senado.
-      c) Leyes recién promulgadas por el Ejecutivo o publicadas en el Diario Oficial.
-      Indica claramente el nombre o número de boletín de la ley, en qué trámite está y cómo afecta a los ciudadanos.
+      Normas concretas: proyectos de ley, reformas constitucionales, decretos con fuerza de ley
+      y leyes que fueron discutidos o votados en el Congreso, despachados, publicados en el
+      Diario Oficial o promulgados.
+    excluir: >
+      Declaraciones políticas, polémicas, encuestas, nombramientos y cualquier nota que no
+      nombre una norma o proyecto concreto.
     fuentes:
-      - nombre: Cámara de Diputados
-        dominio: camara.cl
-        busqueda: 'site:camara.cl "proyecto" OR "ley" OR "comisión" OR "sala"'
-      - nombre: Senado de Chile
-        dominio: senado.cl
-        busqueda: 'site:senado.cl "proyecto" OR "ley" OR "comisión" OR "tabla"'
-      - nombre: Diario Oficial / Leyes
-        busqueda: '"Diario Oficial" Chile ley OR promulga OR "publicada"'
-      - nombre: CIPER Chile
-        url: https://www.ciperchile.cl/feed/
-        dominio: ciperchile.cl
-      - nombre: El Mercurio
-        dominio: elmercurio.com
-      - nombre: Prensa Congreso
-        busqueda: '"Cámara de Diputados" OR "Senado" Chile "proyecto de ley"'
+      - nombre: Google News
+        busqueda: '"proyecto de ley" (Senado OR "Cámara de Diputados") (aprobó OR despachó OR votó OR discutirá)'
+      - nombre: Google News
+        busqueda: '"Diario Oficial" ley publicada OR publica'
+      - nombre: Google News
+        busqueda: 'Presidente promulga ley Chile'
 
   - id: ambiente
     nombre: Medioambiente
     color: "#2E9B5F"
-    notas: 8             # Ampliado con foco en Chile
     criterio: >
-      Medioambiente, cambio climático, biodiversidad, contaminación, fiscalización ambiental,
-      conflictos socioambientales, recursos hídricos, áreas protegidas y transición energética.
-      Prioriza fuertemente a Chile y la región latinoamericana.
+      Cambio climático, biodiversidad, contaminación, áreas protegidas, evaluación ambiental,
+      conflictos socioambientales, agua, glaciares, energía limpia. Prioriza Chile y Latinoamérica.
+    excluir: >
+      Política general, economía, deportes y cualquier nota cuyo tema central no sea ambiental,
+      aunque mencione la palabra "ambiente".
     fuentes:
-      - nombre: CIPER Chile
-        url: https://www.ciperchile.cl/feed/
-        dominio: ciperchile.cl
       - nombre: ONG FIMA
         url: https://www.fima.cl/feed/
         dominio: fima.cl
       - nombre: Mongabay Latam
         url: https://es.mongabay.com/feed/
         dominio: es.mongabay.com
-      - nombre: El Mercurio
-        dominio: elmercurio.com
-      - nombre: Google News Medioambiente
-        busqueda: 'medio ambiente Chile OR glaciares OR litio OR sequía'
+      - nombre: Google News
+        busqueda: '("cambio climático" OR biodiversidad OR "evaluación ambiental" OR contaminación OR glaciares) Chile'
 
   - id: mundo
     nombre: Geopolítica
     color: "#2A6FDB"
-    notas: 6
     criterio: >
-      Guerras y conflictos armados, relaciones entre potencias (EE.UU., China, Rusia, UE), diplomacia,
-      elecciones de impacto global, sanciones, comercio internacional y geopolítica energética.
-      Excluye sucesos locales y deportes.
+      Guerras y conflictos, relaciones entre potencias, diplomacia, sanciones, elecciones con
+      impacto internacional, comercio estratégico y energía.
+    excluir: >
+      Crimen local, deportes, farándula, accidentes y política interna de un país sin efecto
+      internacional.
     fuentes:
       - nombre: DW
         url: https://rss.dw.com/rdf/rss-sp-top
@@ -103,11 +110,11 @@ secciones:
   - id: cine
     nombre: Cine
     color: "#C98A12"
-    notas: 6
     criterio: >
-      Estrenos relevantes de cine, festivales internacionales, premios, crítica cinematográfica
-      y noticias de la industria. Prioriza cine chileno, latinoamericano y de autor.
-      Excluye chismes de farándula y series de televisión menores.
+      Películas: estrenos relevantes, festivales, premios, industria y crítica.
+      Prioriza cine chileno y latinoamericano.
+    excluir: >
+      Series de TV, videojuegos, música, chismes de celebridades y notas de merchandising.
     fuentes:
       - nombre: Espinof
         url: https://feeds.weblogssl.com/espinof
@@ -122,10 +129,12 @@ secciones:
   - id: tecnologia
     nombre: Tecnología
     color: "#7A4FD6"
-    notas: 6
     criterio: >
-      Inteligencia artificial, ciberseguridad, avances de software y hardware, computación cuántica,
-      regulación digital y ciencia aplicada. Excluye ofertas comerciales y rumores de teléfonos.
+      Inteligencia artificial, hardware, software, internet, ciberseguridad, regulación
+      tecnológica y ciencia aplicada.
+    excluir: >
+      Cine, series, videojuegos, animales, ofertas, reseñas menores de consumo y ciencia
+      natural sin componente tecnológico.
     fuentes:
       - nombre: Xataka
         url: https://feeds.weblogssl.com/xataka2
