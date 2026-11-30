@@ -2,9 +2,9 @@ name: Boletín diario
 
 on:
   schedule:
-    # 08:30 UTC = 05:30 AM en Chile (horario de verano UTC-3)
-    - cron: "30 8 * * *"
-  workflow_dispatch:   # permite ejecutarlo a mano desde la pestaña Actions
+    # 10:00 UTC = 07:00 en Chile con horario de verano (06:00 con horario de invierno).
+    - cron: "0 10 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -14,7 +14,7 @@ concurrency: boletin
 jobs:
   generar:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -28,6 +28,7 @@ jobs:
       - name: Generar boletín
         run: python generar.py
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Guardar resultado
